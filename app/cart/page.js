@@ -1,10 +1,11 @@
 'use client'
 import { useCartStore } from '../../store/cartStore'
+import { useRouter } from 'next/navigation'
 import Navbar from '../../components/Navbar'
 import Link from 'next/link'
-import { useState } from 'react'
 
 export default function CartPage() {
+  const router = useRouter()
   const items = useCartStore(state => state.items)
   const removeItem = useCartStore(state => state.removeItem)
   const updateQuantity = useCartStore(state => state.updateQuantity)
@@ -114,7 +115,10 @@ export default function CartPage() {
               </div>
             </div>
             
-            <button className="w-full bg-accent text-white py-3 font-semibold hover:bg-opacity-80 transition mb-3">
+            <button 
+              onClick={() => router.push('/checkout')}
+              className="w-full bg-accent text-white py-3 font-semibold hover:bg-opacity-80 transition mb-3"
+            >
               PROCEED TO CHECKOUT
             </button>
             
